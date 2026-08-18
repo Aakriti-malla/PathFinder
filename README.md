@@ -6,6 +6,10 @@ PathFinder helps users explore career roles, understand the skills required for 
 
 ---
 
+## Demo
+
+Live Demo: https://path-finder-puce.vercel.app/
+
 ## Features
 
 - Explore career paths
@@ -273,10 +277,15 @@ The project successfully builds as a production Next.js application.
 - Cypher queries use parameters for dynamic values
 - Database access is handled server-side
 
-## Demo
-
-Live Demo: `https://path-finder-puce.vercel.app/`
-
 ## Screenshots
+
+### Dashboard
+<img width="1000" height="500" alt="Dashboard" src="https://github.com/user-attachments/assets/05d9be74-2ca5-425a-babb-442c14abda89" />
+
+### Explore Role
+<img width="700" height="1000" alt="Explore frontend engineering" src="https://github.com/user-attachments/assets/ef838789-2216-47ef-97b9-f1fcffa2dca7" />
+
+### Explore Career path
+<img width="700" height="1000" alt="Explore career path frontend-engineer" src="https://github.com/user-attachments/assets/f13f63e5-48db-44ed-bbd9-3c8138238215" />
 
 ---
