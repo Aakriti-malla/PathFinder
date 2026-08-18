@@ -45,7 +45,7 @@ const roles = [
     name: "Mobile Developer",
     category: "Engineering",
     description:
-      "Build mobile applications for modern iOS and Android platforms.",
+      "Build mobile applications for modern iOS and Android platforms using native or cross-platform frameworks.",
   },
   {
     id: "data-engineer",
@@ -96,7 +96,7 @@ const skills = [
     level: "Intermediate",
   },
 
-  // Frontend
+  // Frontend frameworks
   {
     id: "react",
     name: "React",
@@ -108,6 +108,18 @@ const skills = [
     name: "Next.js",
     category: "Frontend",
     level: "Advanced",
+  },
+  {
+    id: "angular",
+    name: "Angular",
+    category: "Frontend",
+    level: "Intermediate",
+  },
+  {
+    id: "vuejs",
+    name: "Vue.js",
+    category: "Frontend",
+    level: "Intermediate",
   },
   {
     id: "tailwind-css",
@@ -125,6 +137,50 @@ const skills = [
     id: "web-performance",
     name: "Web Performance",
     category: "Frontend",
+    level: "Advanced",
+  },
+
+  // Mobile
+  {
+    id: "react-native",
+    name: "React Native",
+    category: "Mobile",
+    level: "Advanced",
+  },
+  {
+    id: "dart",
+    name: "Dart",
+    category: "Mobile",
+    level: "Intermediate",
+  },
+  {
+    id: "flutter",
+    name: "Flutter",
+    category: "Mobile",
+    level: "Advanced",
+  },
+  {
+    id: "swift",
+    name: "Swift",
+    category: "Mobile",
+    level: "Intermediate",
+  },
+  {
+    id: "ios-development",
+    name: "iOS Development",
+    category: "Mobile",
+    level: "Advanced",
+  },
+  {
+    id: "kotlin",
+    name: "Kotlin",
+    category: "Mobile",
+    level: "Intermediate",
+  },
+  {
+    id: "android-development",
+    name: "Android Development",
+    category: "Mobile",
     level: "Advanced",
   },
 
@@ -241,6 +297,48 @@ const resources = [
     url: "https://nextjs.org/docs",
   },
   {
+    id: "angular-docs",
+    name: "Angular Documentation",
+    type: "Documentation",
+    url: "https://angular.dev/",
+  },
+  {
+    id: "vuejs-docs",
+    name: "Vue.js Documentation",
+    type: "Documentation",
+    url: "https://vuejs.org/guide/introduction.html",
+  },
+  {
+    id: "react-native-docs",
+    name: "React Native Documentation",
+    type: "Documentation",
+    url: "https://reactnative.dev/docs/getting-started",
+  },
+  {
+    id: "flutter-docs",
+    name: "Flutter Documentation",
+    type: "Documentation",
+    url: "https://docs.flutter.dev/",
+  },
+  {
+    id: "dart-docs",
+    name: "Dart Documentation",
+    type: "Documentation",
+    url: "https://dart.dev/guides",
+  },
+  {
+    id: "swift-docs",
+    name: "Swift Documentation",
+    type: "Documentation",
+    url: "https://www.swift.org/documentation/",
+  },
+  {
+    id: "kotlin-docs",
+    name: "Kotlin Documentation",
+    type: "Documentation",
+    url: "https://kotlinlang.org/docs/home.html",
+  },
+  {
     id: "git-book",
     name: "Pro Git",
     type: "Book",
@@ -309,6 +407,27 @@ const projects = [
       "Build a pipeline that collects, transforms and stores structured data.",
     difficulty: "Advanced",
   },
+  {
+    id: "cross-platform-app",
+    name: "Cross-Platform Mobile App",
+    description:
+      "Build a mobile app that runs on both iOS and Android from a single codebase.",
+    difficulty: "Intermediate",
+  },
+  {
+    id: "native-ios-app",
+    name: "Native iOS App",
+    description:
+      "Build a native iOS application using Swift.",
+    difficulty: "Intermediate",
+  },
+  {
+    id: "native-android-app",
+    name: "Native Android App",
+    description:
+      "Build a native Android application using Kotlin.",
+    difficulty: "Intermediate",
+  },
 ];
 
 const roleSkills: Record<string, string[]> = {
@@ -319,6 +438,8 @@ const roleSkills: Record<string, string[]> = {
     "typescript",
     "react",
     "nextjs",
+    "angular",
+    "vuejs",
     "tailwind-css",
     "git",
     "web-accessibility",
@@ -355,6 +476,13 @@ const roleSkills: Record<string, string[]> = {
     "javascript",
     "typescript",
     "react",
+    "react-native",
+    "dart",
+    "flutter",
+    "swift",
+    "ios-development",
+    "kotlin",
+    "android-development",
     "git",
     "rest-api",
   ],
@@ -384,24 +512,48 @@ const prerequisites: [string, string][] = [
   ["programming-basics", "javascript"],
   ["programming-basics", "python"],
 
+  // Web frontend
   ["html", "react"],
   ["css", "react"],
   ["javascript", "typescript"],
   ["javascript", "react"],
   ["react", "nextjs"],
   ["css", "tailwind-css"],
+  ["html", "angular"],
+  ["css", "angular"],
+  ["typescript", "angular"],
+  ["html", "vuejs"],
+  ["css", "vuejs"],
+  ["javascript", "vuejs"],
 
+  // Mobile - cross platform
+  ["javascript", "react-native"],
+  ["react", "react-native"],
+  ["typescript", "react-native"],
+  ["programming-basics", "dart"],
+  ["dart", "flutter"],
+
+  // Mobile - native
+  ["programming-basics", "swift"],
+  ["swift", "ios-development"],
+  ["programming-basics", "kotlin"],
+  ["kotlin", "android-development"],
+
+  // Backend
   ["javascript", "nodejs"],
   ["nodejs", "rest-api"],
   ["rest-api", "graphql"],
 
+  // Database
   ["programming-basics", "sql"],
   ["sql", "database-design"],
 
+  // DevOps
   ["linux", "docker"],
   ["docker", "ci-cd"],
   ["ci-cd", "aws"],
 
+  // Data
   ["python", "data-pipelines"],
   ["sql", "data-pipelines"],
 ];
@@ -411,6 +563,13 @@ const skillResources: [string, string][] = [
   ["react", "react-docs"],
   ["typescript", "typescript-handbook"],
   ["nextjs", "nextjs-docs"],
+  ["angular", "angular-docs"],
+  ["vuejs", "vuejs-docs"],
+  ["react-native", "react-native-docs"],
+  ["flutter", "flutter-docs"],
+  ["dart", "dart-docs"],
+  ["swift", "swift-docs"],
+  ["kotlin", "kotlin-docs"],
   ["git", "git-book"],
   ["docker", "docker-docs"],
   ["aws", "aws-learning"],
@@ -447,6 +606,17 @@ const projectSkills: [string, string][] = [
   ["data-pipeline", "sql"],
   ["data-pipeline", "data-pipelines"],
   ["data-pipeline", "docker"],
+
+  ["cross-platform-app", "react-native"],
+  ["cross-platform-app", "flutter"],
+  ["cross-platform-app", "dart"],
+  ["cross-platform-app", "typescript"],
+
+  ["native-ios-app", "swift"],
+  ["native-ios-app", "ios-development"],
+
+  ["native-android-app", "kotlin"],
+  ["native-android-app", "android-development"],
 ];
 
 const projectRoles: [string, string][] = [
@@ -457,6 +627,9 @@ const projectRoles: [string, string][] = [
   ["ecommerce-api", "backend-engineer"],
   ["full-stack-blog", "full-stack-engineer"],
   ["data-pipeline", "data-engineer"],
+  ["cross-platform-app", "mobile-developer"],
+  ["native-ios-app", "mobile-developer"],
+  ["native-android-app", "mobile-developer"],
 ];
 
 async function seed() {
