@@ -77,9 +77,18 @@ export async function getRoleDetails(roleId: string) {
 
   const skills = await getRoleSkills(roleId);
 
+  const skillIds = skills.map((skill) => skill.id);
+
+  const [resources, projects] = await Promise.all([
+    getSkillResources(skillIds),
+    getRoleProjects(roleId),
+  ]);
+
   return {
     ...role,
     skills,
+    resources,
+    projects,
   };
 }
 
@@ -113,17 +122,25 @@ export async function getSkillPrerequisites(skillId: string) {
 export async function exploreCareerPath(roleId: string) {
   const records = await runQuery(
     `
-      MATCH path =
-        (r:Role {id: $roleId})
-        -[:REQUIRES]->(required:Skill)
-        <-[:PREREQUISITE_OF*1..3]-
+      MATCH (r:Role {id: $roleId})-[:REQUIRES]->(required:Skill)
+
+      OPTIONAL MATCH path =
         (prerequisite:Skill)
+        -[:PREREQUISITE_OF*1..3]->
+        (required)
+
+      WITH required, prerequisite, path
+      WHERE prerequisite IS NOT NULL
 
       RETURN DISTINCT
         required.id AS requiredSkillId,
         required.name AS requiredSkill,
+        required.category AS requiredCategory,
+        required.level AS requiredLevel,
         prerequisite.id AS prerequisiteSkillId,
-        prerequisite.name AS prerequisiteSkill
+        prerequisite.name AS prerequisiteSkill,
+        prerequisite.category AS prerequisiteCategory,
+        prerequisite.level AS prerequisiteLevel
       ORDER BY requiredSkill, prerequisiteSkill
     `,
     { roleId }
@@ -132,8 +149,12 @@ export async function exploreCareerPath(roleId: string) {
   return records.map((record) => ({
     requiredSkillId: record.get("requiredSkillId"),
     requiredSkill: record.get("requiredSkill"),
+    requiredCategory: record.get("requiredCategory"),
+    requiredLevel: record.get("requiredLevel"),
     prerequisiteSkillId: record.get("prerequisiteSkillId"),
     prerequisiteSkill: record.get("prerequisiteSkill"),
+    prerequisiteCategory: record.get("prerequisiteCategory"),
+    prerequisiteLevel: record.get("prerequisiteLevel"),
   }));
 }
 
@@ -162,4 +183,82 @@ export async function searchGraph(search: string) {
     name: record.get("name"),
     category: record.get("category"),
   }));
+}
+
+export async function getSkillResources(skillIds: string[]) {
+  if (skillIds.length === 0) {
+    return [];
+  }
+
+  const records = await runQuery(
+    `
+      MATCH (s:Skill)-[:HAS_RESOURCE]->(r:Resource)
+      WHERE s.id IN $skillIds
+      RETURN
+        s.id AS skillId,
+        r.id AS id,
+        r.name AS name,
+        r.type AS type,
+        r.url AS url
+      ORDER BY r.name
+    `,
+    { skillIds }
+  );
+
+  return records.map((record) => ({
+    skillId: record.get("skillId"),
+    id: record.get("id"),
+    name: record.get("name"),
+    type: record.get("type"),
+    url: record.get("url"),
+  }));
+}
+
+export async function getRoleProjects(roleId: string) {
+  const records = await runQuery(
+    `
+      MATCH (p:Project)-[:RELEVANT_TO]->(r:Role {id: $roleId})
+      RETURN
+        p.id AS id,
+        p.name AS name,
+        p.description AS description,
+        p.difficulty AS difficulty
+      ORDER BY p.name
+    `,
+    { roleId }
+  );
+
+  return records.map((record) => ({
+    id: record.get("id"),
+    name: record.get("name"),
+    description: record.get("description"),
+    difficulty: record.get("difficulty"),
+  }));
+}
+
+export async function getRoleSummary(roleId: string) {
+  const records = await runQuery(
+    `
+      MATCH (r:Role {id: $roleId})
+      RETURN
+        r.id AS id,
+        r.name AS name,
+        r.category AS category,
+        r.description AS description
+    `,
+    { roleId }
+  );
+
+  if (records.length === 0) {
+    return null;
+  }
+
+  const record = records[0];
+
+  return {
+    id: record.get("id"),
+    name: record.get("name"),
+    category: record.get("category"),
+    description: record.get("description"),
+  };
 }
