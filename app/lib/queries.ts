@@ -158,6 +158,75 @@ export async function exploreCareerPath(roleId: string) {
   }));
 }
 
+export async function exploreSkillPath(skillId: string) {
+  const records = await runQuery(
+    `
+      MATCH (skill:Skill {id: $skillId})
+
+      OPTIONAL MATCH path =
+        (prerequisite:Skill)
+        -[:PREREQUISITE_OF*1..3]->
+        (skill)
+
+      WITH skill, path
+      WHERE path IS NOT NULL
+
+      RETURN
+        skill.id AS skillId,
+        skill.name AS skill,
+        skill.category AS category,
+        skill.level AS level,
+        [
+          node IN nodes(path) |
+          {
+            id: node.id,
+            name: node.name,
+            category: node.category,
+            level: node.level
+          }
+        ] AS skillPath
+
+      ORDER BY skill.name
+    `,
+    { skillId }
+  );
+
+  return records.map((record) => ({
+    skillId: record.get("skillId"),
+    skill: record.get("skill"),
+    category: record.get("category"),
+    level: record.get("level"),
+    skillPath: record.get("skillPath"),
+  }));
+}
+
+export async function getSkillSummary(skillId: string) {
+  const records = await runQuery(
+    `
+      MATCH (s:Skill {id: $skillId})
+      RETURN
+        s.id AS id,
+        s.name AS name,
+        s.category AS category,
+        s.level AS level
+    `,
+    { skillId }
+  );
+
+  if (records.length === 0) {
+    return null;
+  }
+
+  const record = records[0];
+
+  return {
+    id: record.get("id"),
+    name: record.get("name"),
+    category: record.get("category"),
+    level: record.get("level"),
+  };
+}
+
 export async function searchGraph(search: string) {
   const records = await runQuery(
     `
