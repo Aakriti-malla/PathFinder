@@ -4,12 +4,6 @@ A graph-powered career exploration application built with Next.js and CognoDB.
 
 PathFinder helps users explore career roles, understand the skills required for those roles, discover prerequisite skills, and find relevant learning resources and projects.
 
----
-
-## Demo
-
-Live Demo: https://path-finder-puce.vercel.app/
-
 ## Features
 
 - Explore career paths
